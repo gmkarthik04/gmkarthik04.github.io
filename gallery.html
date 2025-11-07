@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Birthday Collage 🎈</title>
+<meta name="theme-color" content="#8a5cff" />
+<style>
+  :root{
+    --bg1:#0f0c29; --bg2:#302b63; --bg3:#24243e;
+    --text:#f6f6ff; --muted:#c9c7e8; --accent:#8a5cff;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:'Comic Sans MS', ui-sans-serif,system-ui;}
+  body{
+    color:var(--text);
+    background:
+      radial-gradient(1200px 1200px at 80% -10%, #5a34ff22, transparent 60%),
+      linear-gradient(135deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+    text-align:center;
+  }
+
+  header{text-align:center; padding:24px 12px 10px}
+  h1{margin:0; font-size:clamp(1.8rem,4vw,3rem); text-shadow:0 8px 24px #0008; color:#ffd700;}
+  .sub{ color:var(--muted); margin-top:8px }
+
+  .controls{
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+    margin:16px auto; padding:8px 12px;
+    background:#ffffff18; border:1px solid #ffffff2e; border-radius:14px; backdrop-filter:blur(8px)
+  }
+  .btn{
+    background:linear-gradient(180deg,#6d4cff,#5839ff);
+    color:#fff; border:none; padding:10px 18px;
+    font-weight:800; border-radius:12px; cursor:pointer;
+    box-shadow:0 10px 24px #0006;
+  }
+  .btn:hover{transform:scale(1.05);}
+
+  .photo-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:30px;
+  }
+  .photo-container img{
+    max-width:80%;
+    max-height:65vh;
+    border-radius:20px;
+    box-shadow:0 10px 26px #0007;
+    border:2px solid #ffffff33;
+    transition:opacity 0.4s ease, transform 0.3s ease;
+  }
+  .photo-container img:hover{
+    transform:scale(1.03);
+  }
+
+  .grid{
+    max-width:1100px;
+    margin:40px auto 100px;
+    padding:0 10px;
+    column-width:240px;
+    column-gap:12px;
+  }
+  .tile{
+    break-inside:avoid;
+    margin:0 0 12px;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 8px 24px #0007;
+    border:1px solid #ffffff22;
+    transition:transform 0.3s;
+  }
+  .tile img{
+    width:100%;
+    display:block;
+  }
+  .tile:hover{transform:scale(1.03);}
+
+  .back-btn{
+    position:fixed; left:16px; bottom:16px; z-index:20;
+    padding:12px 18px; font-weight:800; color:#fff; text-decoration:none; border-radius:14px;
+    background:linear-gradient(180deg,#6d4cff,#5839ff); box-shadow:0 10px 24px #0006;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎉 Eyansh’s Birthday Collage 🎉</h1>
+  <div class="sub">Click below to see a random memory each time 🎈</div>
+</header>
+
+<div class="controls">
+  <button class="btn" id="shuffle">Show Random Photo</button>
+</div>
+
+<div class="photo-container" id="photoBox">
+  <img src="img1.JPG" alt="Birthday memory">
+</div>
+
+<!-- Remaining photos grid -->
+<div class="grid" id="remainingGrid"></div>
+
+<a href="index.html" class="back-btn">⟵ Back to Wishes</a>
+
+<script>
+const photoBox = document.getElementById('photoBox');
+const shuffleBtn = document.getElementById('shuffle');
+const remainingGrid = document.getElementById('remainingGrid');
+
+const photos = [
+  "img1.JPG",
+  "img2.JPG",
+  "img3.JPG",
+  "img4.JPG",
+  "img5.JPG",
+  "img6.JPG",
+  "img7.JPG",
+  "img8.JPG",
+  "img9.JPG"
+];
+
+let currentPhoto = null;
+
+// Function to display a random main photo and remaining ones
+function showRandomPhoto() {
+  const available = photos.filter(p => p !== currentPhoto);
+  const randomIndex = Math.floor(Math.random() * available.length);
+  currentPhoto = available[randomIndex];
+
+  // Update main photo
+  photoBox.innerHTML = `<img src="${currentPhoto}" alt="Birthday memory">`;
+
+  // Update remaining photos grid
+  const remaining = photos.filter(p => p !== currentPhoto);
+  remainingGrid.innerHTML = remaining.map(p => `
+    <figure class="tile"><img src="${p}" alt=""></figure>
+  `).join('');
+}
+
+// On load, pick one random photo
+window.addEventListener('load', showRandomPhoto);
+// On button click, pick another
+shuffleBtn.addEventListener('click', showRandomPhoto);
+</script>
+
+</body>
+</html>

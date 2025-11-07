@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Eyansh 🎉</title>
+<meta name="theme-color" content="#8a5cff" />
+<style>
+  :root{ --bg1:#0f0c29; --bg2:#302b63; --bg3:#24243e; --accent2:#ffd700; --text:#f6f6ff; }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:"Comic Sans MS",ui-sans-serif,system-ui;}
+  body{
+    color:var(--text);
+    background:
+      radial-gradient(1200px 1200px at 80% -10%, #5a34ff22, transparent 60%),
+      linear-gradient(135deg,var(--bg1),var(--bg2) 50%,var(--bg3));
+    overflow:hidden;
+  }
+
+  /* Floating balloons */
+  .balloon{position:fixed;bottom:-120px;width:54px;height:68px;border-radius:50% 50% 45% 55%;
+    filter:drop-shadow(0 8px 12px #0006);opacity:.9;animation:rise 14s linear infinite;}
+  .balloon:after{content:"";position:absolute;bottom:-16px;left:50%;width:2px;height:24px;background:#fff7;transform:translateX(-50%);}
+  .b1{left:6%;background:#ff6b6b;animation-delay:-2s;}
+  .b2{left:18%;background:#ffd166;animation-delay:-6s;}
+  .b3{left:32%;background:#06d6a0;animation-delay:-10s;}
+  .b4{left:57%;background:#8a5cff;animation-delay:-4s;}
+  .b5{left:74%;background:#4cc9f0;animation-delay:-12s;}
+  .b6{left:88%;background:#f72585;animation-delay:-8s;}
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(0)}
+    100%{transform:translateY(-120vh) rotate(6deg)}
+  }
+
+  #confetti{position:fixed;inset:0;pointer-events:none}
+
+  .wrap{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:24px;
+  }
+
+  h1{
+    font-size:clamp(2.8rem,6vw + 1rem,5rem);
+    line-height:1.05;
+    margin:0 0 30px;
+    letter-spacing:.6px;
+    text-shadow:0 8px 26px #0009,0 0 20px gold;
+    font-weight:900;
+    color:var(--accent2);
+    animation:pop 1.6s infinite alternate;
+  }
+  @keyframes pop{from{transform:scale(1);}to{transform:scale(1.1);}}
+
+  .subtitle{
+    opacity:.95;
+    margin-top:10px;
+    font-size:1.3rem;
+    background:#ffffff10;
+    padding:14px 20px;
+    border-radius:16px;
+    display:inline-block;
+    max-width:600px;
+  }
+
+  .btn{
+    margin-top:40px;
+    background:linear-gradient(180deg,#6d4cff,#5839ff);
+    color:white;
+    border:none;
+    padding:14px 24px;
+    font-weight:700;
+    border-radius:16px;
+    cursor:pointer;
+    box-shadow:0 10px 24px #0006;
+    font-size:1rem;
+    transition:transform 0.2s;
+  }
+  .btn:hover{transform:scale(1.05);}
+</style>
+</head>
+<body>
+  <!-- Balloons -->
+  <div class="balloon b1"></div><div class="balloon b2"></div><div class="balloon b3"></div>
+  <div class="balloon b4"></div><div class="balloon b5"></div><div class="balloon b6"></div>
+
+  <canvas id="confetti"></canvas>
+
+  <main class="wrap">
+    <section>
+      <h1>🎂 Happy Birthday <span style="color:#fff;">Eyansh</span> 🎉</h1>
+
+      <p class="subtitle">
+        Let your day be full of joy, laughter, games, and sweet surprises!
+      </p>
+
+      <!-- Centered Button -->
+      <div style="margin-top:40px; text-align:center;">
+        <a href="gallery.html"><button class="btn">Go to Your Birthday Collage ➜</button></a>
+      </div>
+    </section>
+  </main>
+
+<script>
+/* Confetti burst on load + light sprinkles */
+(function(){
+  const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');
+  let W,H,parts=[],running=false;
+  const colors=['#ff6b6b','#ffd166','#06d6a0','#8a5cff','#4cc9f0','#f72585','#ffb703'];
+  function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+  addEventListener('resize',resize);resize();
+  function burst(x=W/2,y=H/3,n=160){
+    for(let i=0;i<n;i++){
+      const a=Math.random()*Math.PI*2,s=Math.random()*6+2;
+      parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,g:.12+Math.random()*.08,s:6+Math.random()*6,a1:1,c:colors[Math|Math.random()*colors.length],r:Math.random()*360,vr:(Math.random()*6-3)});
+    }
+    if(!running){running=true;requestAnimationFrame(loop)}
+  }
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.a1-=.008});
+    parts=parts.filter(p=>p.a1>0&&p.y<H+40);
+    parts.forEach(p=>{
+      ctx.save();
+      ctx.globalAlpha=Math.max(p.a1,0);
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.r*Math.PI/180);
+      ctx.fillStyle=p.c;
+      ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);
+      ctx.restore();
+    });
+    if(parts.length){requestAnimationFrame(loop);}else{running=false}
+  }
+  burst();setInterval(()=>burst(W*0.5,H*0.4,40),4000);
+})();
+</script>
+</body>
+</html>
